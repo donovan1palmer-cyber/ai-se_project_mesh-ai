@@ -9,10 +9,10 @@ const port = 3000;
 
 app.use(express.json());
 app.use(logger);
-app.get('/test-error', (req, res) => {
+app.get('/test-error', (_req, _res) => {
   throw new Error('Test error');
 });
-app.get("/health", (req, res): void => {
+app.get("/health", (_req, res): void => {
   res.status(200).json({
     "success": true,
     "data": { "status": "ok" },
